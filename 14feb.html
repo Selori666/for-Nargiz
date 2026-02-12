@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для Наргизы ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff6f91, #ff9671, #ffc75f);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0,0,0,0.3);
+    animation: fadeIn 2s ease-in-out;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+#typed {
+    font-size: 20px;
+    min-height: 60px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: white;
+    color: #ff4d6d;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ff4d6d;
+    color: white;
+}
+
+#loveMessage {
+    display: none;
+    margin-top: 30px;
+    font-size: 24px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Наргиза ❤️</h1>
+    <div id="typed"></div>
+    <button onclick="surprise()">Нажми меня 💖</button>
+    <div id="loveMessage">
+        💖 Я тебя очень сильно люблю! ✨
+    </div>
+</div>
+
+<script>
+
+// Печатающийся текст
+const text = "С 14 февраля, Наргиза! 💕 Ты — самое прекрасное, что есть в моей жизни.";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typed").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+typeWriter();
+
+// Красивая замена alert
+function surprise() {
+    document.getElementById("loveMessage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
